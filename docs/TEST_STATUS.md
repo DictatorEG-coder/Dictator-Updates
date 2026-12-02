@@ -4,12 +4,17 @@
 
 - [x] Repository metadata verified: public, default branch `main`.
 - [x] Initial unpublished تحميل stable manifest added.
+- [x] Manifest contract distinguishes app folder key (`tahmeel`) from Android package ID (`app.tahmeel`).
 - [x] Dependency-free manifest validator added.
-- [ ] Validator run in GitHub Actions.
-- [ ] JSON Schema validation wired into CI (validator currently enforces the runtime contract directly).
-- [ ] تحميل package ID and signing identity verified.
-- [ ] APK upgrade installation tested.
+- [x] GitHub Actions validator workflow added with read-only contents permission and pinned checkout action.
+- [x] GitHub Actions run 46973157841 executed the manifest validation step successfully.
+- [ ] Confirm final workflow run conclusion after job cleanup.
+- [ ] تحميل application update integration compiled and passed all CI jobs.
+- [ ] تحميل package signing identity verified against the currently installed/public APK.
+- [ ] APK upgrade installation tested on a physical Android device.
 - [ ] Cross-repository release publishing tested.
 - [ ] Stable update discovery and download tested on Android 13.
 
-No production APK has been published by this bootstrap.
+## Release safety
+
+No production APK has been published by this bootstrap. The stable manifest remains `published: false`.
