@@ -1,6 +1,7 @@
 {
   "schemaVersion": 1,
   "appId": "tahmeel",
+  "packageName": "app.tahmeel",
   "appName": "تحميل",
   "channel": "stable",
   "published": false,
