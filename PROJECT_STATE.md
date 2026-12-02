@@ -17,6 +17,12 @@ Dictator-Updates — central public Android update distribution repository.
 4. Test upgrade installation on a device before publishing a stable release.
 5. Reuse the central contract for other Dictator apps only after the first integration passes.
 
+## Manifest contract
+- `appId` is the repository folder key (for example, `tahmeel`).
+- `packageName` is the exact Android application ID (currently `app.tahmeel`).
+- Release assets use versioned GitHub Release tags in this repository, prefixed `tahmeel-v`.
+- The stable manifest is intentionally unpublished until a verified signed APK is ready.
+
 ## Security invariants
 - Never commit keystores, signing passwords, personal access tokens, or private credentials.
 - Never embed GitHub secrets in APKs.
@@ -27,17 +33,21 @@ Dictator-Updates — central public Android update distribution repository.
 
 ## Current state
 - Repository confirmed public; default branch: `main`.
-- Initial repository structure and manifest contract being established.
+- Initial repository structure, manifest contract, validator, and CI workflow are committed.
 - تحميل stable release is not published yet.
 - No APK has been uploaded by this initialization.
-- No app code has been modified by this initialization.
+- تحميل PR #16 branch now points its native updater at the central manifest and parses the central manifest format.
+- App PR remains draft and unmerged; its CI run is in progress.
+- Central manifest validation step completed successfully in GitHub Actions run `46973157841`; final job conclusion is pending at last check.
 
 ## Pending
-- Inspect current تحميل repository and open PR #16.
-- Confirm package ID, signing key continuity, updater implementation, and release version.
-- Design the cross-repository publishing credential with minimum permissions.
-- Implement and test تحميل integration.
-- Add release automation only after source and signing details are verified.
+- Confirm central validator workflow final conclusion.
+- Confirm app PR CI final results and address any compile/test failures.
+- Inspect the installed/public APK certificate and prove the existing signing key is the same one used by release builds.
+- Configure narrowly scoped cross-repository publishing credentials as GitHub Actions secrets only after the publishing workflow is designed.
+- Implement and test the release publisher.
+- Test update discovery, download, hash verification, package verification, and Android install prompt on-device.
+- Do not publish stable metadata until all release gates pass.
 
 ## Workflow
 SPEC → PLAN → BUILD → TEST → REVIEW → SHIP.
