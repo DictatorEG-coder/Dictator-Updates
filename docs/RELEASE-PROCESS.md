@@ -7,7 +7,8 @@ The app repository owns source code, tests, versioning, and the signed APK build
 ## 2. Verify release identity
 
 Before publication, confirm:
-- Android application ID matches the manifest's `appId` mapping.
+- The manifest `appId` matches the app folder (for example, `tahmeel`).
+- `packageName` exactly matches Android's application ID (currently `app.tahmeel`).
 - `versionCode` is greater than the currently published version.
 - APK is signed with the same signing identity used by the installed app.
 - Upgrade installation succeeds over the previous public build.
@@ -28,7 +29,7 @@ Cross-repository write access must use a dedicated, narrowly scoped GitHub App i
 
 ## 4. Client behavior
 
-The Android app checks its own manifest over HTTPS, compares integer version codes, downloads the APK, verifies its exact byte count and SHA-256, then launches Android's package installer with the required user confirmation.
+The Android app checks its own manifest over HTTPS, confirms the app key and Android package name, compares integer version codes, downloads the APK, verifies its exact byte count and SHA-256, then launches Android's package installer with the required user confirmation.
 
 Android's package manager remains responsible for enforcing APK signing-certificate continuity. A matching SHA-256 alone is not proof that an APK is from the legitimate developer.
 
