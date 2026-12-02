@@ -5,21 +5,14 @@
   "type": "object",
   "additionalProperties": false,
   "required": [
-    "schemaVersion",
-    "appId",
-    "appName",
-    "channel",
-    "published",
-    "latestVersion",
-    "versionCode",
-    "minimumSupportedVersionCode",
-    "releaseNotes",
-    "publishedAt",
-    "apk"
+    "schemaVersion", "appId", "packageName", "appName", "channel", "published",
+    "latestVersion", "versionCode", "minimumSupportedVersionCode",
+    "releaseNotes", "publishedAt", "apk"
   ],
   "properties": {
     "schemaVersion": { "const": 1 },
     "appId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_-]{1,63}$" },
+    "packageName": { "type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$" },
     "appName": { "type": "string", "minLength": 1 },
     "channel": { "enum": ["stable", "beta"] },
     "published": { "type": "boolean" },
