@@ -13,8 +13,9 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = sorted((ROOT / "apps").glob("*/*.json"))
 HEX_256 = re.compile(r"^[a-fA-F0-9]{64}$")
 APP_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
+PACKAGE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)+$")
 REQUIRED = {
-    "schemaVersion", "appId", "appName", "channel", "published",
+    "schemaVersion", "appId", "packageName", "appName", "channel", "published",
     "latestVersion", "versionCode", "minimumSupportedVersionCode",
     "releaseNotes", "publishedAt", "apk",
 }
@@ -40,6 +41,8 @@ def validate(path: Path) -> None:
         fail(path, "invalid appId")
     if path.parent.name != data["appId"]:
         fail(path, "appId must match the directory name")
+    if not isinstance(data["packageName"], str) or not PACKAGE.fullmatch(data["packageName"]):
+        fail(path, "invalid Android packageName")
     if data["channel"] not in {"stable", "beta"} or path.stem != data["channel"]:
         fail(path, "channel must match the manifest filename (stable.json or beta.json)")
     if not isinstance(data["appName"], str) or not data["appName"].strip():
@@ -73,8 +76,11 @@ def validate(path: Path) -> None:
         datetime.fromisoformat(data["publishedAt"].replace("Z", "+00:00"))
     except ValueError:
         fail(path, "publishedAt must be an ISO-8601 date-time")
-    if not isinstance(apk["url"], str) or urlparse(apk["url"]).scheme != "https":
-        fail(path, "APK URL must use HTTPS")
+    if not isinstance(apk["url"], str):
+        fail(path, "published manifest requires an APK URL")
+    parsed = urlparse(apk["url"])
+    if parsed.scheme != "https" or parsed.netloc != "github.com":
+        fail(path, "APK URL must be an HTTPS GitHub release URL")
     if not isinstance(apk["sha256"], str) or not HEX_256.fullmatch(apk["sha256"]):
         fail(path, "APK SHA-256 must be 64 hexadecimal characters")
     if type(apk["sizeBytes"]) is not int or apk["sizeBytes"] < 1:
