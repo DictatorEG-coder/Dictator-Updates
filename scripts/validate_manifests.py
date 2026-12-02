@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = sorted((ROOT / "apps").glob("*/*.json"))
 HEX_256 = re.compile(r"^[a-fA-F0-9]{64}$")
 APP_ID = re.compile(r"^[a-z0-9][a-z0-9_-]{1,63}$")
-PACKAGE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(?:\\.[A-Za-z][A-Za-z0-9_]*)+$")
+PACKAGE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)+$")
 REQUIRED = {
     "schemaVersion", "appId", "packageName", "appName", "channel", "published",
     "latestVersion", "versionCode", "minimumSupportedVersionCode",
