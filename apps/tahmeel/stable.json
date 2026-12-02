@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "appId": "tahmeel",
+  "appName": "تحميل",
+  "channel": "stable",
+  "published": false,
+  "latestVersion": null,
+  "versionCode": null,
+  "minimumSupportedVersionCode": null,
+  "releaseNotes": "",
+  "publishedAt": null,
+  "apk": {
+    "url": null,
+    "sha256": null,
+    "sizeBytes": null
+  }
+}
