@@ -4,15 +4,15 @@
   "packageName": "app.tahmeel",
   "appName": "تحميل",
   "channel": "stable",
-  "published": false,
-  "latestVersion": null,
-  "versionCode": null,
-  "minimumSupportedVersionCode": null,
-  "releaseNotes": "",
-  "publishedAt": null,
+  "published": true,
+  "latestVersion": "1.3.1",
+  "versionCode": 7,
+  "minimumSupportedVersionCode": 1,
+  "releaseNotes": "تحسينات الاستقرار وإصلاحات القارئ والتنزيل",
+  "publishedAt": "2026-12-03T18:01:10.236490+00:00",
   "apk": {
-    "url": null,
-    "sha256": null,
-    "sizeBytes": null
+    "url": "https://github.com/DictatorEG-coder/Dictator-Updates/releases/download/tahmeel-v1.3.1/tahmeel.apk",
+    "sha256": "2fd5397b102ad3d7cf4d37bb845a3ee2043f23154a3afcebdf58ec9b48c84617",
+    "sizeBytes": 62059805
   }
 }
