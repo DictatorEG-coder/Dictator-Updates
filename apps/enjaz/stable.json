@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "appId": "enjaz",
+  "packageName": "com.enjaz.app",
+  "appName": "إنجاز",
+  "channel": "stable",
+  "published": false,
+  "latestVersion": null,
+  "versionCode": null,
+  "minimumSupportedVersionCode": null,
+  "releaseNotes": "لم يُنشر تحديث مستقر بعد. ينتظر التحقق من هوية توقيع التطبيق واختبار الترقية على جهاز فعلي.",
+  "publishedAt": null,
+  "apk": {
+    "url": null,
+    "sha256": null,
+    "sizeBytes": null
+  }
+}
