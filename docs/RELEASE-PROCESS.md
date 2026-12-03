@@ -36,3 +36,19 @@ Android's package manager remains responsible for enforcing APK signing-certific
 ## 5. Rollback
 
 Keep prior GitHub Release assets immutable. To roll back, publish a new higher versionCode containing the previous known-good application code; do not instruct clients to downgrade.
+
+
+## Tahmeel automated publication
+
+The Tahmeel app repository builds and verifies its signed release APK using its existing four app-specific signing secrets. Publication to this repository is a separate, manually enabled workflow-dispatch step; it is not triggered by ordinary pull-request builds.
+
+The app repository may store a separate fine-grained credential named `DICTATOR_UPDATES_TOKEN`. It must be limited to this repository with **Contents: Read and write** permission. This credential is only for cross-repository release upload and manifest commit; it is not an APK signing key and must never be placed in source code or the APK.
+
+When the release workflow is explicitly run with `publish_to_central=true`, it:
+1. Downloads the signed APK artifact from the same workflow run.
+2. Rejects an already-used Tahmeel version tag.
+3. Calculates SHA-256 and exact APK size.
+4. Creates the immutable `tahmeel-v<version>` release and uploads `tahmeel.apk`.
+5. Updates `apps/tahmeel/stable.json` and validates all manifests before committing the metadata.
+
+Keep `published=false` until a release has passed the device installation and update checks. A successful build alone is not release approval.
